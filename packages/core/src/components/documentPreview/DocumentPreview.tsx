@@ -5,13 +5,12 @@ import type { SanityDocument } from '@sanity/types'
 import type { PropsWithChildren } from 'react'
 import React, { useMemo } from 'react'
 import type { CollatedHit, FIXME, SchemaType } from 'sanity'
+import { useDocumentPreviewStore, useSchema } from 'sanity'
 import {
   PreviewCard,
   useDocumentPresence,
-  useDocumentPreviewStore,
-  useSchema,
-} from 'sanity'
-import { usePaneRouter } from 'sanity/desk'
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import { usePaneRouter } from 'sanity/structure'
 import { IntentLink } from 'sanity/router'
 import { MissingSchemaType } from './MissingSchemaType'
 import { PaneItemPreview } from './PaneItemPreview'

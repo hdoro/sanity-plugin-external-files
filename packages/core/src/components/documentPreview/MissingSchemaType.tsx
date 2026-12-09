@@ -2,7 +2,7 @@
 import { WarningOutlineIcon } from '@sanity/icons'
 import type { SanityDocument } from '@sanity/types'
 import type { GeneralPreviewLayoutKey } from 'sanity'
-import { SanityDefaultPreview } from 'sanity'
+import { SanityDefaultPreview } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 export interface MissingSchemaTypeProps {
   layout?: GeneralPreviewLayoutKey

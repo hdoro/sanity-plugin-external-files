@@ -15,15 +15,15 @@
     "sanity"
   ],
   "dependencies": {
-    "@sanity/vision": "^3.58.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "sanity": "^3.58.0",
+    "@sanity/vision": "^7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
     "sanity-plugin-r2-files": "workspace:*",
     "sanity-plugin-digital-ocean-files": "workspace:*",
     "sanity-plugin-external-files": "workspace:*",
     "sanity-plugin-s3-files": "workspace:*",
-    "styled-components": "^6.1.13"
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@types/react": "latest",

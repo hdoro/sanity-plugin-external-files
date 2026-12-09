@@ -1,6 +1,7 @@
 import { Flex, Stack, Text } from '@sanity/ui'
 import { PropsWithChildren } from 'react'
-import { FormFieldValidationStatus, ValidationMarker } from 'sanity'
+import { ValidationMarker } from 'sanity'
+import { FormFieldValidationStatus } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 export default function FormField(
   props: PropsWithChildren<{

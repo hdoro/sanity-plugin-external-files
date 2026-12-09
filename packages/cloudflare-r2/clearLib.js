@@ -1,4 +1,4 @@
-const fs = require('fs')
+import fs from 'fs'
 
 // directory path
 const dir = 'build'

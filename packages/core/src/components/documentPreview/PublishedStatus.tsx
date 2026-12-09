@@ -3,7 +3,7 @@
 import { PublishIcon } from '@sanity/icons'
 import type { PreviewValue, SanityDocument } from '@sanity/types'
 import { Box, Text, Tooltip } from '@sanity/ui'
-import { TextWithTone } from 'sanity'
+import { TextWithTone } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import { TimeAgo } from './TimeAgo'
 
 export function PublishedStatus(props: {
