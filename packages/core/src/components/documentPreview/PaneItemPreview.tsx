@@ -5,18 +5,21 @@ import { Inline } from '@sanity/ui'
 import { isNumber, isString } from 'lodash'
 import React, { isValidElement, useMemo } from 'react'
 import { useObservable } from 'react-rx'
-import type { Observable } from 'rxjs'
+import { combineLatest, map, startWith, type Observable } from 'rxjs'
 import type { SanityDocument, SchemaType } from 'sanity'
 import {
   DocumentPresence,
-  DocumentPreviewPresence,
   DocumentPreviewStore,
   GeneralPreviewLayoutKey,
-  SanityDefaultPreview,
-  getPreviewStateObservable,
-  getPreviewValueWithFallback,
-  isRecord,
+  getDraftId,
+  getPublishedId,
 } from 'sanity'
+import { isRecord } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {
+  DocumentPreviewPresence,
+  SanityDefaultPreview,
+  getPreviewValueWithFallback,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import { DraftStatus } from './DraftStatus'
 import { PublishedStatus } from './PublishedStatus'
 
@@ -48,11 +51,24 @@ export function PaneItemPreview(props: PaneItemPreviewProps) {
   // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   const previewObservable = useMemo<Observable<PaneItemPreviewState>>(
     () =>
-      getPreviewStateObservable(
-        props.documentPreviewStore,
-        schemaType,
-        value._id,
-        title,
+      combineLatest([
+        props.documentPreviewStore.observeForPreview(
+          { _id: getDraftId(value._id) },
+          schemaType,
+        ),
+        props.documentPreviewStore.observeForPreview(
+          { _id: getPublishedId(value._id) },
+          schemaType,
+        ),
+      ]).pipe(
+        map(([draft, published]) => ({
+          draft: draft.snapshot ? { title, ...draft.snapshot } : null,
+          isLoading: false,
+          published: published.snapshot
+            ? { title, ...published.snapshot }
+            : null,
+        })),
+        startWith({ draft: null, isLoading: true, published: null }),
       ),
     [props.documentPreviewStore, schemaType, value._id, title],
   )!
@@ -70,7 +86,11 @@ export function PaneItemPreview(props: PaneItemPreviewProps) {
 
   return (
     <SanityDefaultPreview
-      {...(getPreviewValueWithFallback({ value, draft, published }) as any)}
+      {...(getPreviewValueWithFallback({
+        snapshot: draft,
+        original: published,
+        fallback: value,
+      }) as any)}
       isPlaceholder={isLoading}
       icon={icon}
       layout={layout}

@@ -2,10 +2,11 @@
   "name": "sanity-plugin-r2-files",
   "version": "1.0.0",
   "description": "Store Sanity media files in Cloudflare R2 Bucket",
+  "type": "module",
   "scripts": {
     "clear": "node clearLib.js",
-    "build": "npm run clear && tsc && tsc --module esnext --outDir build/esm",
-    "dev": "concurrently \"tsc -w\" \"tsc --module esnext --outDir build/esm -w\""
+    "build": "npm run clear && tsc",
+    "dev": "tsc -w"
   },
   "repository": {
     "type": "git",
@@ -30,15 +31,18 @@
     "sanity-plugin-external-files": "1.0.2"
   },
   "devDependencies": {
-    "concurrently": "^9.0.1",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "sanity": "^3.58.0",
-    "styled-components": "^6.1.13"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.0.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^5.6.2"
   },
   "peerDependencies": {
-    "sanity": "^3.50.0",
+    "sanity": "^6.28.0 || ^7.0.0",
     "styled-components": "^5 || ^6"
+  },
+  "engines": {
+    "node": ">=22.12"
   },
   "bugs": {
     "url": "https://github.com/hdoro/sanity-plugin-external-files/issues"
@@ -47,13 +51,9 @@
   "exports": {
     ".": {
       "types": "./build/index.d.ts",
-      "import": "./build/esm/index.js",
-      "require": "./build/index.js",
-      "default": "./build/esm/index.js"
+      "default": "./build/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./build/index.js",
-  "module": "./build/esm/index.js",
   "types": "./build/index.d.ts"
 }
